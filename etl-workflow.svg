@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="940" viewBox="0 0 1120 940" role="img" aria-labelledby="title description">
+  <title id="title">PlayRena business intelligence workflow</title>
+  <desc id="description">Client CSV and Excel files flow through a Python data loader into PostgreSQL, then the FastAPI and Plotly Python API, SvelteKit server, and SvelteKit client with Plotly.js render the PlayRena dashboard.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0b1119"/>
+      <stop offset="1" stop-color="#101a22"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#9aa8b8"/>
+    </marker>
+    <style>
+      .title { fill: #eef2f7; font: 700 25px Inter, Arial, sans-serif; }
+      .sub { fill: #9eacbd; font: 14px Inter, Arial, sans-serif; }
+      .label { fill: #f0f3f6; font: 700 18px Inter, Arial, sans-serif; }
+      .detail { fill: #bfcbda; font: 14px Inter, Arial, sans-serif; }
+      .step { fill: #93a2b3; font: 12px Inter, Arial, sans-serif; letter-spacing: 1.4px; }
+      .arrow { stroke: #9aa8b8; stroke-width: 2; marker-end: url(#arrow); }
+      .box { stroke: #2a3543; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect width="1120" height="940" rx="22" fill="url(#background)"/>
+  <text x="64" y="58" class="title">PlayRena business intelligence</text>
+  <text x="64" y="84" class="sub">Separation of concerns · repeatable monthly refresh</text>
+
+  <rect x="64" y="112" width="992" height="82" rx="14" fill="#20180c" class="box"/>
+  <text x="560" y="147" text-anchor="middle" class="label">Client CSV / Excel exports</text>
+  <text x="560" y="172" text-anchor="middle" class="detail">Google Ads · Meta Ads · activity reservations · root data/ folder</text>
+  <line x1="560" y1="196" x2="560" y2="222" class="arrow"/>
+  <text x="582" y="213" class="step">EXTRACT</text>
+
+  <rect x="64" y="232" width="992" height="82" rx="14" fill="#21190d" class="box"/>
+  <text x="560" y="267" text-anchor="middle" class="label">Python data-loader</text>
+  <text x="560" y="292" text-anchor="middle" class="detail">Validate schemas · normalize dates / decimal commas · deduplicate reservation totals</text>
+  <line x1="560" y1="316" x2="560" y2="342" class="arrow"/>
+  <text x="582" y="333" class="step">TRANSFORM · LOAD</text>
+
+  <rect x="64" y="352" width="992" height="82" rx="14" fill="#1b1024" class="box"/>
+  <text x="560" y="387" text-anchor="middle" class="label">PostgreSQL</text>
+  <text x="560" y="412" text-anchor="middle" class="detail">Clean bookings · daily Google Ads · Meta Ads · ETL refresh metadata</text>
+  <line x1="560" y1="436" x2="560" y2="462" class="arrow"/>
+  <text x="582" y="453" class="step">QUERY · CALCULATE</text>
+
+  <rect x="64" y="472" width="992" height="82" rx="14" fill="#101a27" class="box"/>
+  <text x="560" y="507" text-anchor="middle" class="label">FastAPI + Plotly.py</text>
+  <text x="560" y="532" text-anchor="middle" class="detail">KPI aggregation · data-quality coverage · interactive chart specifications</text>
+  <line x1="560" y1="556" x2="560" y2="582" class="arrow"/>
+  <text x="582" y="573" class="step">SERVER-SIDE FETCH</text>
+
+  <rect x="64" y="592" width="992" height="82" rx="14" fill="#102018" class="box"/>
+  <text x="560" y="627" text-anchor="middle" class="label">SvelteKit server</text>
+  <text x="560" y="652" text-anchor="middle" class="detail">Fetches the API response and provides it to the browser page</text>
+  <line x1="560" y1="676" x2="560" y2="702" class="arrow"/>
+  <text x="582" y="693" class="step">HYDRATE</text>
+
+  <rect x="64" y="712" width="992" height="82" rx="14" fill="#102018" class="box"/>
+  <text x="560" y="747" text-anchor="middle" class="label">SvelteKit client + Plotly.js</text>
+  <text x="560" y="772" text-anchor="middle" class="detail">Renders charts · supports hover, zoom, pan and responsive layout</text>
+  <line x1="560" y1="796" x2="560" y2="822" class="arrow"/>
+  <text x="582" y="813" class="step">MANAGEMENT VIEW</text>
+
+  <rect x="64" y="832" width="992" height="72" rx="14" fill="#13241a" class="box"/>
+  <text x="560" y="875" text-anchor="middle" class="label">PlayRena owner and general manager</text>
+</svg>
