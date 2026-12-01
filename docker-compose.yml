@@ -4,7 +4,6 @@ services:
   # ==========================================
   # FRONTEND - SvelteKit / Node.js / Plotly.js
   # ==========================================
-
   frontend:
     image: node:26-alpine
     container_name: mbi-frontend
@@ -25,7 +24,8 @@ services:
              npm run dev -- --host 0.0.0.0"
 
     depends_on:
-      - api
+      api:
+        condition: service_started
 
     networks:
       - frontend-network
@@ -34,16 +34,52 @@ services:
 
 
   # ==========================================
-  # BACKEND - FastAPI / Python / Pandas / Plotly
+  # DATA LOADER - Batch data ingestion
   # ==========================================
-
-  api:
+  data-loader:
     image: python:3.15-slim-trixie
-    container_name: mbi-backend
+    container_name: mbi-data-loader
     working_dir: /app
 
     volumes:
-      - ./backend:/app
+      - ./data-loader:/app
+      - ./data:/data:ro
+
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB}
+
+    entrypoint:
+      - /bin/sh
+      - -c
+      - pip install --no-cache-dir -r requirements.txt && exec "$@"
+      - --
+
+    command: ["python", "main.py"]
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    networks:
+      - data-network
+      - internet
+
+    profiles:
+      - ingestion
+
+    restart: "no"
+
+
+  # ==========================================
+  # API - FastAPI / Python / Plotly
+  # ==========================================
+  api:
+    image: python:3.15-slim-trixie
+    container_name: mbi-api
+    working_dir: /app
+
+    volumes:
+      - ./api:/app
 
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB}
@@ -66,7 +102,6 @@ services:
   # ==========================================
   # DATABASE - PostgreSQL
   # ==========================================
-
   database:
     image: postgres:19-trixie
     container_name: mbi-database
@@ -92,10 +127,10 @@ services:
 
     restart: unless-stopped
 
+
 # ==========================================
 # VOLUMES
 # ==========================================
-
 volumes:
   postgres-data:
   frontend-node-modules:
@@ -104,9 +139,10 @@ volumes:
 # ==========================================
 # NETWORKS
 # ==========================================
-
 networks:
   frontend-network:
 
   data-network:
     internal: true
+
+  internet:
