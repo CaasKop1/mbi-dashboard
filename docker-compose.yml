@@ -44,6 +44,7 @@ services:
     volumes:
       - ./data-loader:/app
       - ./data:/data:ro
+      - data-loader-venv:/opt/venv # For dev purposes
 
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB}
@@ -51,7 +52,7 @@ services:
     entrypoint:
       - /bin/sh
       - -c
-      - pip install --no-cache-dir -r requirements.txt && exec "$@"
+      - if [ ! -x /opt/venv/bin/python ]; then python -m venv /opt/venv; fi && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt && PATH="/opt/venv/bin:$$PATH" exec "$@"
       - --
 
     command: ["python", "main.py"]
@@ -134,6 +135,7 @@ services:
 volumes:
   postgres-data:
   frontend-node-modules:
+  data-loader-venv: # For dev purposes
 
 
 # ==========================================
